@@ -63,11 +63,11 @@ h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
   --sky: #ffcdb2; --sky-2: #f9e0e6; --paper: #fdf8fa; --muted: #6f5866; --sky-deep: #f0a98f;
   --ink-rgb: 43, 26, 48; --sky-rgb: 255, 205, 178;
 }
-/* 雨の前：燕が低く飛ぶと雨。雨雲の灰緑に、傘の黄色 */
+/* 雨：本当に雨が降っているときだけ。どの配色よりも青い、雨に濡れた空と深い瑠璃色の燕に、傘の黄色 */
 :root[data-palette='rain'] {
-  --ink: #1c2829; --wing: #405b5b; --throat: #f5b700; --accent-text: #8a6500; --on-throat: #1c2829;
-  --sky: #cbd8d5; --sky-2: #e5ecea; --paper: #f8faf9; --muted: #52625f; --sky-deep: #a7bcb8;
-  --ink-rgb: 28, 40, 41; --sky-rgb: 203, 216, 213;
+  --ink: #0a2a66; --wing: #1f55b8; --throat: #f5b700; --accent-text: #8a5d00; --on-throat: #0a2a66;
+  --sky: #b5cdf6; --sky-2: #dde8fc; --paper: #f6f9ff; --muted: #44598a; --sky-deep: #85a9ec;
+  --ink-rgb: 10, 42, 102; --sky-rgb: 181, 205, 246;
 }
 /* 若葉：初夏の田んぼの上を飛ぶ燕。若葉の緑と深緑、喉の赤 */
 :root[data-palette='wakaba'] {

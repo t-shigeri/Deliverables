@@ -8,7 +8,7 @@ export const palettes = [
   { id: 'dusk', name: '夕焼け', time: '夕方', colors: ['#2b1a30', '#ffcdb2', '#ff5a36'] },
   { id: 'night', name: '夜空', time: '夜', colors: ['#0c0f2e', '#e8eaff', '#ff7a5c'] },
   { id: 'ai', name: '藍', colors: ['#14213d', '#cfe3f3', '#e4502f'] },
-  { id: 'rain', name: '雨の前', colors: ['#1c2829', '#cbd8d5', '#f5b700'] },
+  { id: 'rain', name: '雨', time: '雨のとき', colors: ['#0a2a66', '#b5cdf6', '#f5b700'] },
 ];
 
 // 時間帯ごとの配色：[この時刻から, 配色]（見ている人の端末の時計で決まる）
@@ -28,8 +28,11 @@ export function paletteForHour(hour) {
 const KEY = 'palette';
 const root = () => document.documentElement;
 
+// 見ている人の場所で本当に雨が降っているときだけ true（/api/weather で確かめる）
+let raining = false;
+
 function apply(choice) {
-  const id = choice === 'auto' ? paletteForHour(new Date().getHours()) : choice;
+  const id = choice === 'auto' ? (raining ? 'rain' : paletteForHour(new Date().getHours())) : choice;
   if (root().dataset.palette !== id) root().dataset.palette = id;
   // スマホのブラウザのバーの色も合わせる
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -76,6 +79,23 @@ export function startPalette({ remember = false } = {}) {
   setInterval(() => {
     if (getChoice() === 'auto') apply('auto');
   }, 60 * 1000);
+  // 雨かどうかは公開サイトでだけ確かめる（開発中は切り替えボタンの「雨」で見る）
+  if (!import.meta.env.DEV) {
+    checkRain();
+    setInterval(checkRain, 15 * 60 * 1000);
+  }
+}
+
+async function checkRain() {
+  try {
+    const res = await fetch('/api/weather');
+    if (!res.ok) return;
+    const data = await res.json();
+    raining = data.rain === true;
+    if (getChoice() === 'auto') apply('auto');
+  } catch {
+    /* 天気が分からなければ時間帯の色のまま */
+  }
 }
 
 function subscribe(cb) {
