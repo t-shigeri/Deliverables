@@ -1,5 +1,7 @@
-// Cloudflare Pages Functions: /api/weather
-// 見ている人のおおよその位置（Cloudflareがアクセス元から付ける緯度経度）で、
+// Cloudflare Pages の _worker.js（ビルドで dist/ にそのままコピーされる）。
+// _routes.json で /api/* だけがここを通り、ほかのページは今までどおり静的ファイルで返る。
+//
+// /api/weather : 見ている人のおおよその位置（Cloudflareがアクセス元から付ける緯度経度）で、
 // 今その場所で雨が降っているかを返す。位置は外部へ細かく渡さないよう0.1度（約10km）に丸める。
 // 天気は Open-Meteo（キー不要）の現在の天気コードで判定する。
 
@@ -15,7 +17,15 @@ const reply = (body) =>
     },
   });
 
-export async function onRequestGet({ request }) {
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/api/weather' && request.method === 'GET') return weather(request);
+    return env.ASSETS.fetch(request);
+  },
+};
+
+async function weather(request) {
   const lat = Number(request.cf?.latitude);
   const lon = Number(request.cf?.longitude);
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return reply({ rain: false, known: false });
