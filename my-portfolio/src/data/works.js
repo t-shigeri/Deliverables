@@ -21,22 +21,6 @@ export const works = [
     links: {},
   },
   {
-    id: 'washmap',
-    title: 'WashMap',
-    kind: 'solo',
-    status: 'wip',
-    year: '2025',
-    summary: '近くのトイレを地図からすぐ探せるWebアプリ。',
-    role: '企画、デザイン、実装まですべて1人で担当。',
-    tech: ['React', 'Vite', 'Google Maps API'],
-    highlights: [
-      '地図上のピンと一覧が連動し、どちらからでも選べる',
-      '起動時のスプラッシュ画面',
-    ],
-    motif: 'map',
-    links: { repo: 'https://github.com/t-shigeri/Deliverables/tree/main/washmap' },
-  },
-  {
     id: 'portfolio',
     title: 'このポートフォリオ',
     kind: 'solo',

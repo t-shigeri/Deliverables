@@ -9,7 +9,7 @@ import SwallowMark from '../components/SwallowMark';
 
 const HeroScene = lazy(() => import('../components/HeroScene'));
 
-const featured = ['dokuzetsu-kakeibo', 'washmap', 'portfolio'];
+const featured = ['dokuzetsu-kakeibo', 'skin-type', 'portfolio'];
 
 function Hero() {
   const reduce = useReducedMotion();

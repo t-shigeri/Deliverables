@@ -14,7 +14,7 @@ npm run build    # 本番用に書き出し（dist/）
 
 `src/data/works.js` に1件追加すると、Works の一覧と詳細ページに出ます。
 
-- スクリーンショットは `public/works/` に置いて、`image: '/works/washmap.webp'` のように指定します。
+- スクリーンショットは `public/works/` に置いて、`image: '/works/my-app.webp'` のように指定します。
 - `image` を書かないと、`motif`（chart / map / swallow / drop / sprout）に合わせたイラストが出ます。
 - `status` は `live`（公開中）、`wip`（開発中）、`plan`（設計中）のどれかです。
 
