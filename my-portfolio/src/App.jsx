@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import SwallowMark from './components/SwallowMark';
+import PalettePicker from './components/PalettePicker';
 import Home from './pages/Home';
 
 // Home以外は必要になったときに読み込む（初回表示を軽くする）
@@ -120,6 +121,7 @@ export default function App() {
         <AnimatedRoutes />
       </main>
       <Footer />
+      {import.meta.env.DEV && <PalettePicker />}
     </BrowserRouter>
   );
 }
