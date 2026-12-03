@@ -1,12 +1,45 @@
-# React + Vite
+# Enta Shigeri ポートフォリオ
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+名前の「燕」をテーマにしたポートフォリオです。React + Vite で作っていて、トップの3Dは React Three Fiber で描いています。
 
-Currently, two official plugins are available:
+## 動かし方
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # 開発用サーバー（下書きの記事も表示されます）
+npm run build    # 本番用に書き出し（dist/）
+```
 
-## Expanding the ESLint configuration
+## 作品を追加・編集する
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+`src/data/works.js` に1件追加すると、Works の一覧と詳細ページに出ます。
+
+- スクリーンショットは `public/works/` に置いて、`image: '/works/washmap.webp'` のように指定します。
+- `image` を書かないと、`motif`（chart / map / swallow / drop / sprout）に合わせたイラストが出ます。
+- `status` は `live`（公開中）、`wip`（開発中）、`plan`（設計中）のどれかです。
+
+## Journal（ブログ・vlog・趣味）を書く
+
+`src/content/journal/` に Markdown ファイルを1つ置くだけで記事が増えます。ファイル名がURLになります。
+
+```markdown
+---
+title: 記事のタイトル
+date: 2026-12-10
+type: blog        # blog / vlog / hobby
+summary: 一覧に出る短い説明
+youtube: VIDEO_ID # vlog のとき。動画URLの v= の後ろ
+cover: /journal/photo.webp  # 任意。public/journal/ に画像を置く
+draft: true       # 下書き。開発中だけ表示され、本番には出ません
+---
+
+本文を Markdown で書きます。
+```
+
+`_template-vlog.md` が vlog のひな形です。
+
+## 構成
+
+- `src/pages/` … 各ページ（Home / Works / WorkDetail / Journal / JournalPost / About / Contact）
+- `src/components/HeroScene.jsx` … トップの3D（燕の群れと風の線）
+- `src/styles.css` … 色・文字・レイアウトのすべて。色は先頭の `:root` で変えられます
