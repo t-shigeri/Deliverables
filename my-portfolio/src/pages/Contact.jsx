@@ -1,66 +1,64 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 
 export default function Contact() {
-    const [submitted, setSubmitted] = useState(false);
-    const [error, setError] = useState('');
+  const [state, setState] = useState('idle'); // idle | sending | sent | error
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError('');
-        const formData = new FormData(e.target);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setState('sending');
+    try {
+      const res = await fetch('https://formspree.io/f/manorjzd', {
+        method: 'POST',
+        body: new FormData(e.target),
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error();
+      e.target.reset();
+      setState('sent');
+    } catch {
+      setState('error');
+    }
+  };
 
-        const response = await fetch('https://formspree.io/f/manorjzd', {
-            method: 'POST',
-            body: formData,
-            headers: { Accept: 'application/json' },
-        });
+  return (
+    <section className="band page-top">
+      <div className="wrap contact">
+        <header className="page-head">
+          <h1>Contact</h1>
+          <p>制作のご相談、チーム開発のお誘い、サイトの感想など、お気軽にどうぞ。</p>
+        </header>
 
-        if (response.ok) {
-            setSubmitted(true);
-            e.target.reset();
-        } else {
-            setError('送信に失敗しました。時間を置いてお試しください。');
-        }
-    };
-
-    return (
-        <section className="contact-section" id="contact">
-            <motion.h2
-                className="section-title"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-            >
-                CONTACT
-            </motion.h2>
-
-            {!submitted ? (
-                <motion.form
-                    className="contact-form"
-                    onSubmit={handleSubmit}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    transition={{ delay: 0.4 }}
-                >
-                    <input type="text" name="name" placeholder="お名前" required />
-                    <input type="email" name="email" placeholder="メールアドレス" required />
-                    <textarea name="message" placeholder="メッセージ" required />
-                    <button type="submit">送信</button>
-                    {error && (
-                        <div className="form-error">{error}</div>
-                    )}
-                </motion.form>
-            ) : (
-                <motion.p
-                    className="thanks-message text-center text-[1.2rem] text-[#1b1f3a] mt-8"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.5 }}
-                >
-                    Thnak you!
-                </motion.p>
+        {state === 'sent' ? (
+          <div className="sent" role="status">
+            <h2>送信しました</h2>
+            <p>メッセージありがとうございます。内容を確認して、メールでお返事します。</p>
+            <button className="btn" onClick={() => setState('idle')}>もう1通送る</button>
+          </div>
+        ) : (
+          <form className="form" onSubmit={handleSubmit}>
+            <label>
+              お名前
+              <input type="text" name="name" autoComplete="name" required />
+            </label>
+            <label>
+              メールアドレス
+              <input type="email" name="email" autoComplete="email" required />
+            </label>
+            <label>
+              メッセージ
+              <textarea name="message" rows="6" required />
+            </label>
+            {state === 'error' && (
+              <p className="form__error" role="alert">
+                送信できませんでした。通信状況を確かめて、もう一度送ってください。
+              </p>
             )}
-        </section>
-    );
+            <button className="btn btn--solid" type="submit" disabled={state === 'sending'}>
+              {state === 'sending' ? '送信中…' : '送信する'}
+            </button>
+          </form>
+        )}
+      </div>
+    </section>
+  );
 }
