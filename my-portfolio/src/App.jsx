@@ -1,36 +1,66 @@
-import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-
-import Layout from './components/Layout';
-import Loading from './components/Loading';
-
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import Header from './components/Header';
+import Footer from './components/Footer';
 import Home from './pages/Home';
-import About from './pages/About';
-import Works from './pages/Works';
-import Contact from './pages/Contact';
 
-function App() {
-  const [loading, setLoading] = useState(true);
+// Home以外は必要になったときに読み込む（初回表示を軽くする）
+const Works = lazy(() => import('./pages/Works'));
+const WorkDetail = lazy(() => import('./pages/WorkDetail'));
+const Journal = lazy(() => import('./pages/Journal'));
+const JournalPost = lazy(() => import('./pages/JournalPost'));
+const About = lazy(() => import('./pages/About'));
+const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (loading) {
-    return <Loading />;
-  }
-
+function Page({ children }) {
+  const reduce = useReducedMotion();
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Layout><Home /></Layout>} />
-        <Route path="/about" element={<Layout><About /></Layout>} />
-        <Route path="/works" element={<Layout><Works /></Layout>} />
-        <Route path="/contact" element={<Layout><Contact /></Layout>} />
-      </Routes>
-    </Router>
+    <motion.div
+      initial={reduce ? false : { opacity: 0, x: 40 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={reduce ? undefined : { opacity: 0, x: -40 }}
+      transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
-export default App;
+function AnimatedRoutes() {
+  const location = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
+
+  return (
+    <Suspense fallback={<div className="page-loading" aria-label="読み込み中" />}>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Page><Home /></Page>} />
+          <Route path="/works" element={<Page><Works /></Page>} />
+          <Route path="/works/:id" element={<Page><WorkDetail /></Page>} />
+          <Route path="/journal" element={<Page><Journal /></Page>} />
+          <Route path="/journal/:slug" element={<Page><JournalPost /></Page>} />
+          <Route path="/about" element={<Page><About /></Page>} />
+          <Route path="/contact" element={<Page><Contact /></Page>} />
+          <Route path="*" element={<Page><NotFound /></Page>} />
+        </Routes>
+      </AnimatePresence>
+    </Suspense>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <a className="skip" href="#main">本文へスキップ</a>
+      <Header />
+      <main id="main">
+        <AnimatedRoutes />
+      </main>
+      <Footer />
+    </BrowserRouter>
+  );
+}
