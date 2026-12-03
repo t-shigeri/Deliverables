@@ -1,6 +1,9 @@
-import { useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useEffect, useMemo, useRef } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { readColors, usePalette } from '../lib/palette';
+import { useSeason } from '../lib/season';
+import SeasonFall from './SeasonFall';
 
 /* ---------- 燕のかたち（上から見たシルエットを平面で作る） ---------- */
 function flat(shape) {
@@ -39,20 +42,64 @@ function useBirdGeometry() {
   }, []);
 }
 
+/* ---------- カモメのかたち（夏だけ群れに混ざる）：長くまっすぐな翼、先だけ黒い ---------- */
+function useGullGeometry() {
+  return useMemo(() => {
+    const body = new THREE.Shape();
+    body.moveTo(0, 0.7);
+    body.quadraticCurveTo(0.2, 0.45, 0.16, 0);
+    body.quadraticCurveTo(0.14, -0.5, 0.2, -0.72); // 燕と違い、尾は割れていない
+    body.lineTo(-0.2, -0.72);
+    body.quadraticCurveTo(-0.14, -0.5, -0.16, 0);
+    body.quadraticCurveTo(-0.2, 0.45, 0, 0.7);
+
+    const wing = new THREE.Shape();
+    wing.moveTo(0, 0.25);
+    wing.quadraticCurveTo(0.5, 0.42, 0.95, 0.3);
+    wing.quadraticCurveTo(1.5, 0.12, 2.1, -0.18);
+    wing.quadraticCurveTo(1.4, -0.12, 0.9, -0.05);
+    wing.quadraticCurveTo(0.45, -0.12, 0.02, -0.22);
+    wing.lineTo(0, 0.25);
+
+    const tip = new THREE.Shape();
+    tip.moveTo(1.55, 0.07);
+    tip.quadraticCurveTo(1.85, -0.02, 2.1, -0.18);
+    tip.quadraticCurveTo(1.8, -0.14, 1.5, -0.1);
+    tip.lineTo(1.55, 0.07);
+
+    const beak = new THREE.Shape();
+    beak.moveTo(-0.045, 0.64);
+    beak.lineTo(0, 0.88);
+    beak.lineTo(0.045, 0.64);
+
+    const tipGeo = flat(tip);
+    tipGeo.translate(0, 0.004, 0);
+    return { body: flat(body), wing: flat(wing), tip: tipGeo, beak: flat(beak) };
+  }, []);
+}
+
+const gullBodyMat = new THREE.MeshBasicMaterial({ color: '#ffffff', side: THREE.DoubleSide });
+const gullWingMat = new THREE.MeshBasicMaterial({ color: '#97a3b0', side: THREE.DoubleSide });
+const gullTipMat = new THREE.MeshBasicMaterial({ color: '#25282c', side: THREE.DoubleSide });
+const gullBeakMat = new THREE.MeshBasicMaterial({ color: '#f0b429', side: THREE.DoubleSide });
+
 const inkMat = new THREE.MeshBasicMaterial({ color: '#14213d', side: THREE.DoubleSide });
 const wingMat = new THREE.MeshBasicMaterial({ color: '#1f3a66', side: THREE.DoubleSide });
 const redMat = new THREE.MeshBasicMaterial({ color: '#e4502f', side: THREE.DoubleSide });
 
-function Bird({ cfg, geo }) {
+function Bird({ cfg, geo, gullGeo, kind }) {
+  const gull = kind === 'gull';
   const g = useRef();
   const wr = useRef();
   const wl = useRef();
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     const { ph, f } = cfg;
-    // 羽ばたき → 滑空 を繰り返す燕らしい飛び方
-    const burst = 0.25 + 0.75 * Math.max(0, Math.sin(t * 0.7 + ph));
-    const flap = Math.sin(t * f + ph) * 0.65 * burst;
+    // 燕：羽ばたき → 滑空 を細かく繰り返す。カモメ：ゆっくり羽ばたき、長く滑空する
+    const burst = gull
+      ? 0.1 + 0.9 * Math.max(0, Math.sin(t * 0.4 + ph)) ** 2
+      : 0.25 + 0.75 * Math.max(0, Math.sin(t * 0.7 + ph));
+    const flap = Math.sin(t * (gull ? f * 0.45 : f) + ph) * (gull ? 0.5 : 0.65) * burst;
     wr.current.rotation.z = flap;
     wl.current.rotation.z = flap;
     const px = state.pointer.x, py = state.pointer.y;
@@ -64,6 +111,24 @@ function Bird({ cfg, geo }) {
     g.current.rotation.z = -Math.cos(t * 0.5 + ph) * 0.55 - px * 0.3; // 旋回で傾く
     g.current.rotation.x = Math.cos(t * 0.8 + ph) * 0.12;
   });
+  if (gull) {
+    const wing = (
+      <>
+        <mesh geometry={gullGeo.wing} material={gullWingMat} />
+        <mesh geometry={gullGeo.tip} material={gullTipMat} />
+      </>
+    );
+    return (
+      <group ref={g} scale={cfg.s * 1.2}>
+        <mesh geometry={gullGeo.body} material={gullBodyMat} />
+        <mesh geometry={gullGeo.beak} material={gullBeakMat} />
+        <group ref={wr} position={[0.12, 0, 0]}>{wing}</group>
+        <group scale={[-1, 1, 1]}>
+          <group ref={wl} position={[0.12, 0, 0]}>{wing}</group>
+        </group>
+      </group>
+    );
+  }
   return (
     <group ref={g} scale={cfg.s}>
       <mesh geometry={geo.body} material={inkMat} />
@@ -78,7 +143,7 @@ function Bird({ cfg, geo }) {
 
 /* ---------- 風の線（カメラへ向かって流れ、疾走感をつくる） ---------- */
 const STREAKS = 320;
-function Streaks({ speed }) {
+function Streaks({ speed, palette }) {
   const ref = useRef();
   const dummy = useMemo(() => new THREE.Object3D(), []);
   const data = useMemo(
@@ -95,10 +160,12 @@ function Streaks({ speed }) {
   );
   const colors = useMemo(() => {
     const c = new Float32Array(STREAKS * 3);
-    const ink = new THREE.Color('#14213d'), red = new THREE.Color('#e4502f');
+    const p = readColors();
+    const ink = new THREE.Color(p.ink), red = new THREE.Color(p.throat);
     data.forEach((d, i) => (d.red ? red : ink).toArray(c, i * 3));
     return c;
-  }, [data]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 配色が変わったら色を作り直す
+  }, [data, palette]);
 
   useFrame((_, dt) => {
     const s = speed.current;
@@ -135,8 +202,23 @@ const FLOCK = [
   { x: 5.5, y: -1.4, z: -18, s: 0.75, ph: 6.1, f: 12.5 },
 ];
 
+// 夏に群れの中でカモメになる鳥
+const GULLS = [1, 4, 7];
+
 function Scene({ reduce }) {
   const geo = useBirdGeometry();
+  const gullGeo = useGullGeometry();
+  const season = useSeason();
+  const palette = usePalette();
+  const invalidate = useThree((s) => s.invalidate);
+  // 配色（時間帯）が変わったら燕の色も合わせる
+  useEffect(() => {
+    const p = readColors();
+    inkMat.color.set(p.ink);
+    wingMat.color.set(p.wing);
+    redMat.color.set(p.throat);
+    invalidate();
+  }, [palette, invalidate]);
   const speed = useRef(reduce ? 0 : 16);
   useFrame((state, dt) => {
     if (reduce) return;
@@ -147,12 +229,15 @@ function Scene({ reduce }) {
     state.camera.lookAt(0, 0, -6);
   });
   return (
-    <group rotation={[0.1, 0.5, 0]}>
-      <Streaks speed={speed} />
-      {FLOCK.map((cfg, i) => (
-        <Bird key={i} cfg={cfg} geo={geo} />
-      ))}
-    </group>
+    <>
+      <group rotation={[0.1, 0.5, 0]}>
+        <Streaks key={palette} speed={speed} palette={palette} />
+        {FLOCK.map((cfg, i) => (
+          <Bird key={i} cfg={cfg} geo={geo} gullGeo={gullGeo} kind={season === 'summer' && GULLS.includes(i) ? 'gull' : 'swallow'} />
+        ))}
+      </group>
+      <SeasonFall season={season} speed={speed} />
+    </>
   );
 }
 
