@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SwallowMark from '../components/SwallowMark';
+import PageHero from '../components/PageHero';
 
 const values = [
   ['体験から逆算', 'ユーザーがどう感じるかを起点に、UIを組み立てます。'],
@@ -37,22 +38,16 @@ export default function About() {
   }, []);
 
   return (
-    <div className="page-top">
-      <section className="band about-hero">
-        <div className="wrap about-hero__inner">
-          <div>
-            <h1>
-              <span className="about-hero__kana">しげり えんた</span>
-              繁里 燕太
-            </h1>
-            <p className="about-hero__lead">
-              名前の「燕」のように、軽く、速く、気持ちよく。<br />
-              React を中心に、遊び心あるUIとアニメーションで「触って気持ちいい体験」をつくっています。
-            </p>
-          </div>
-          <SwallowMark size={260} color="var(--ink)" className="about-hero__mark" />
-        </div>
-      </section>
+    <>
+      <PageHero title="About">
+        <p className="about-name">
+          繁里 燕太<span>しげり えんた</span>
+        </p>
+        <p className="phero__lead">
+          名前の「燕」のように、軽く、速く、気持ちよく。<br />
+          React を中心に、遊び心あるUIとアニメーションで「触って気持ちいい体験」をつくっています。
+        </p>
+      </PageHero>
 
       <section className="band">
         <div className="wrap split">
@@ -85,10 +80,17 @@ export default function About() {
       </section>
 
       <section className="band band--ink">
-        <div className="wrap split">
-          <h2>歩み</h2>
+        <div className="wrap">
+          <h2 className="h2-solo">歩み</h2>
+          {/* 年を追うごとに一段ずつ高く。まだ先の予定は点線で描く */}
           <ol className="timeline">
-            {timeline.map(([y, t]) => (<li key={y}><span>{y}</span><p>{t}</p></li>))}
+            {timeline.map(([y, t], i) => (
+              <li key={y} style={{ '--i': i }} className={i === timeline.length - 1 ? 'is-future' : undefined}>
+                {i === timeline.length - 1 && <SwallowMark size={64} color="#fff" className="timeline__bird" />}
+                <span>{y}</span>
+                <p>{t}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
@@ -117,6 +119,6 @@ export default function About() {
           </a>
         </div>
       </section>
-    </div>
+    </>
   );
 }
