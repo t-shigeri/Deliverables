@@ -1,45 +1,36 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { works } from '../data/works';
 import WorkCard from '../components/WorkCard';
-import '../style/works.css';
 
-function Works() {
-  const [works, setWorks] = useState([]);
+const filters = [
+  ['all', 'すべて', () => true],
+  ['solo', '個人', (w) => w.kind === 'solo'],
+  ['team', 'チーム', (w) => w.kind === 'team'],
+  ['wip', '開発中・設計中', (w) => w.status !== 'live'],
+];
 
-  useEffect(() => {
-    fetch('/data/works.json')
-      .then((res) => {
-        if (!res.ok) throw new Error('データ取得失敗');
-        return res.json();
-      })
-      .then((data) => setWorks(data))
-      .catch((err) => console.error('Fetchエラー:', err));
-  }, []);
-
+export default function Works() {
+  const [f, setF] = useState('all');
+  const fn = filters.find((x) => x[0] === f)[2];
+  const list = works.filter(fn);
   return (
-    <div className="works-wrapper">
-      <h2 className="works-title">WORKS</h2>
-      <div className="works-list">
-        {works.map((work) => {
-          const isComingSoon = work.status === 'coming';
-
-          return (
-            <WorkCard
-              key={work.id || work.title}
-              image={work.image}
-              title={work.title}
-              description={
-                isComingSoon
-                  ? `${work.description}（現在　デプロイ前）`
-                  : work.description
-              }
-              link={isComingSoon ? null : work.link}
-              disabled={isComingSoon}
-            />
-          );
-        })}
+    <section className="band page-top">
+      <div className="wrap">
+        <header className="page-head">
+          <h1>Works</h1>
+          <p>担当した範囲と、使った技術をそれぞれの詳細にまとめています。</p>
+        </header>
+        <div className="filters" role="group" aria-label="作品の絞り込み">
+          {filters.map(([key, label, test]) => (
+            <button key={key} aria-pressed={f === key} onClick={() => setF(key)}>
+              {label}<span>{works.filter(test).length}</span>
+            </button>
+          ))}
+        </div>
+        <div className="work-grid">
+          {list.map((w) => <WorkCard key={w.id} work={w} />)}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
-
-export default Works;
