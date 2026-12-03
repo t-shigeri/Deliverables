@@ -1,210 +1,122 @@
-import React, { useEffect, useState } from "react";
-import "../style/aboutDigest.css";
-export default function About() {
-  const [githubUser, setGithubUser] = useState(null);
-  const username = "t-shigeri";
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import SwallowMark from '../components/SwallowMark';
 
+const values = [
+  ['体験から逆算', 'ユーザーがどう感じるかを起点に、UIを組み立てます。'],
+  ['アニメーション設計', '目立たせるより、伝わる・気持ちいい動きを選びます。'],
+  ['チームでの調整', 'UIの方向性をまとめ、統一感ある画面に整えるのが得意です。'],
+  ['改善の回転', '試作、検証、切り戻しをコミット単位で回して磨きます。'],
+];
+
+const tech = [
+  ['フロントエンド', 'React / Vite / HTML / CSS / JavaScript'],
+  ['3D・アニメーション', 'React Three Fiber / Framer Motion / GSAP'],
+  ['そのほかの言語', 'Java / Python'],
+  ['開発の道具', 'Git / GitHub / Web API（fetch）'],
+];
+
+const timeline = [
+  ['2024年', '福岡情報ITクリエイター専門学校 高度技術開発コースに入学'],
+  ['2025年', '個人開発でWashMapやこのポートフォリオの初版をつくる'],
+  ['2026年', 'チーム開発で「毒舌家計簿」のAI分析まわりを担当'],
+  ['2027年春', '卒業し、福岡でITエンジニアとして働きはじめる予定'],
+];
+
+const hobbies = ['ピアノ（最近はじめました）', '読書', '映画', '音楽を聴くこと'];
+
+export default function About() {
+  const [gh, setGh] = useState(null);
   useEffect(() => {
-    fetch(`https://api.github.com/users/${username}`)
-      .then((res) => res.json())
-      .then((data) => setGithubUser(data))
-      .catch((err) => console.error("GitHub情報の取得に失敗:", err));
+    const ctrl = new AbortController();
+    fetch('https://api.github.com/users/t-shigeri', { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then(setGh)
+      .catch(() => {});
+    return () => ctrl.abort();
   }, []);
 
-  useEffect(() => {
-    const targets = document.querySelectorAll(".reveal");
-
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              io.unobserve(entry.target); // 1回表示したら終わり
-            }
-          });
-        },
-        {
-          root: null,
-          threshold: 0.15,              // 15%見えたら発火
-          rootMargin: "0px 0px -10% 0px" // 少し早めに発火
-        }
-      );
-
-      targets.forEach((el) => io.observe(el));
-
-      return () => io.disconnect();
-    }, []);
-
   return (
-    <main className="digest" id="about">
-      {/* HERO */}
-      <header className="digest-hero">
-        <span className="digest-hero-bg" aria-hidden="true">
-          ABOUT
-        </span>
-        <p className="digest-kicker">ABOUT</p>
-
-        <h1 className="digest-title">
-          Shigeri
-          <br />
-          Enta
-        </h1>
-
-        <p className="digest-lead">
-          React を中心に、遊び心ある UI とアニメーションで
-          “触って気持ちいい体験”をつくります。
-        </p>
-
-        <div className="digest-tags" aria-label="categories">
-          <span className="digest-tag">FRONTEND</span>
-          <span className="digest-tag">UI / UX</span>
-          <span className="digest-tag">ANIMATION</span>
-          <span className="digest-tag">FUKUOKA</span>
+    <div className="page-top">
+      <section className="band about-hero">
+        <div className="wrap about-hero__inner">
+          <div>
+            <h1>
+              <span className="about-hero__kana">しげり えんた</span>
+              繁里 燕太
+            </h1>
+            <p className="about-hero__lead">
+              名前の「燕」のように、軽く、速く、気持ちよく。<br />
+              React を中心に、遊び心あるUIとアニメーションで「触って気持ちいい体験」をつくっています。
+            </p>
+          </div>
+          <SwallowMark size={260} color="var(--ink)" className="about-hero__mark" />
         </div>
+      </section>
 
-        {/* <a className="digest-cta" href="#message">
-          SCROLL <span aria-hidden="true">↓</span>
-        </a> */}
-      </header>
-
-      {/* MESSAGE */}
-      <section className="digest-section reveal" id="message">
-        <div className="digest-section-head">
-          <h2 className="digest-section-title">MESSAGE</h2>
-          <p className="digest-section-sub">つくる理由</p>
-        </div>
-
-        <div className="digest-body">
-          <p className="digest-text">
+      <section className="band">
+        <div className="wrap split">
+          <h2>つくる理由</h2>
+          <p className="big-text">
             画面を触った瞬間に「楽しい」「使いやすい」と感じてもらえる体験が好きです。
-            小さな動き・余白・導線まで含めて “体験としてのUI” を意識して開発しています。
+            小さな動き、余白、導線まで含めて、体験としてのUIを意識して開発しています。
           </p>
-
-          {/* <a className="digest-more" href="#value">
-            VIEW MORE <span aria-hidden="true">→</span>
-          </a> */}
         </div>
       </section>
 
-      {/* VALUE */}
-      <section className="digest-section reveal" id="value">
-        <div className="digest-section-head">
-          <h2 className="digest-section-title">VALUE</h2>
-          <p className="digest-section-sub">強み</p>
-        </div>
-
-        <div className="digest-grid">
-          <article className="digest-card">
-            <h3 className="digest-card-title">体験から逆算</h3>
-            <p className="digest-card-text">
-              ユーザーがどう感じるかを起点に、UIを組み立てます。
-            </p>
-          </article>
-
-          <article className="digest-card">
-            <h3 className="digest-card-title">アニメーション設計</h3>
-            <p className="digest-card-text">
-              目立たせるより、伝わる・気持ちいい動きを選びます。
-            </p>
-          </article>
-
-          <article className="digest-card">
-            <h3 className="digest-card-title">チームでの調整</h3>
-            <p className="digest-card-text">
-              UIの方向性をまとめ、統一感ある画面に整えるのが得意です。
-            </p>
-          </article>
-
-          <article className="digest-card">
-            <h3 className="digest-card-title">改善の回転</h3>
-            <p className="digest-card-text">
-              試作→検証→切り戻しをコミット単位で回して磨きます。
-            </p>
-          </article>
-        </div>
-      </section>
-
-      {/* TECHNOLOGY + GitHub Card */}
-      <section className="digest-section reveal" id="tech">
-        <div className="digest-section-head">
-          <h2 className="digest-section-title">TECHNOLOGY</h2>
-          <p className="digest-section-sub">技術</p>
-        </div>
-
-        <div className="digest-split">
-          <div className="digest-tech">
-            <ul className="digest-list">
-              <li><span className="digest-bullet" /> React / Vite</li>
-              <li><span className="digest-bullet" /> HTML / CSS / JavaScript</li>
-              <li><span className="digest-bullet" /> Java / Python</li>
-              <li><span className="digest-bullet" /> Git / GitHub</li>
-              <li><span className="digest-bullet" /> API（fetch）</li>
-            </ul>
-
-            {/* <a className="digest-more" href="#profile">
-              VIEW MORE <span aria-hidden="true">→</span>
-            </a> */}
-          </div>
-
-          {/* GitHub profile */}
-          <div id="profile" className="digest-profile">
-            <div className="digest-profile-card">
-              <div className="digest-profile-top">
-                <div className="digest-avatar">
-                  {githubUser ? (
-                    <img
-                      src={githubUser.avatar_url}
-                      alt="GitHubアイコン"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="digest-avatar-skeleton" />
-                  )}
-                </div>
-
-                <div className="digest-profile-meta">
-                  <p className="digest-profile-name">
-                    {githubUser ? (githubUser.name || username) : "Loading..."}
-                  </p>
-                  <p className="digest-profile-handle">@{username}</p>
-                </div>
-              </div>
-
-              {githubUser && (
-                <div className="digest-profile-stats">
-                  <p>公開リポジトリ数：{githubUser.public_repos}</p>
-                  <p>フォロワー数：{githubUser.followers}</p>
-                </div>
-              )}
-
-              <a
-                className="digest-btn"
-                href={`https://github.com/${username}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHubを見る →
-              </a>
-            </div>
+      <section className="band band--sky">
+        <div className="wrap">
+          <h2 className="h2-solo">強み</h2>
+          <div className="values">
+            {values.map(([t, d]) => (
+              <article key={t}><h3>{t}</h3><p>{d}</p></article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* HOBBY（軽く） */}
-      <section className="digest-section reveal" id="hobby">
-        <div className="digest-section-head">
-          <h2 className="digest-section-title">HOBBY</h2>
-          <p className="digest-section-sub">趣味</p>
-        </div>
-
-        <div className="digest-body">
-          <p className="digest-text">
-            読書/映画鑑賞/音楽を聴く/
-            
-          </p>
+      <section className="band">
+        <div className="wrap split">
+          <h2>技術</h2>
+          <dl className="tech">
+            {tech.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd>{v}</dd></div>))}
+          </dl>
         </div>
       </section>
-    </main>
+
+      <section className="band band--ink">
+        <div className="wrap split">
+          <h2>歩み</h2>
+          <ol className="timeline">
+            {timeline.map(([y, t]) => (<li key={y}><span>{y}</span><p>{t}</p></li>))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap split">
+          <h2>趣味</h2>
+          <div>
+            <ul className="hobbies">{hobbies.map((h) => <li key={h}>{h}</li>)}</ul>
+            <p className="muted">趣味の記録は <Link to="/journal">Journal</Link> にも書いています。</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="band band--sky">
+        <div className="wrap split">
+          <h2>GitHub</h2>
+          <a className="gh-card" href="https://github.com/t-shigeri" target="_blank" rel="noopener noreferrer">
+            {gh?.avatar_url ? <img src={gh.avatar_url} alt="" width="72" height="72" /> : <span className="gh-card__ph" />}
+            <span className="gh-card__body">
+              <strong>{gh?.name || 't-shigeri'}</strong>
+              <span>@t-shigeri</span>
+              {gh && <span className="gh-card__stats">公開リポジトリ {gh.public_repos} ・ フォロワー {gh.followers}</span>}
+            </span>
+            <span className="gh-card__go">GitHubを開く</span>
+          </a>
+        </div>
+      </section>
+    </div>
   );
 }
-
