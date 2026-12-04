@@ -199,6 +199,11 @@ h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
 .detail__text ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .detail__text li { padding-left: 28px; position: relative; font-size: 17px; }
 .detail__text li::before { content: ''; position: absolute; left: 0; top: 0.8em; width: 16px; height: 2px; background: var(--throat); transform: skewY(-20deg); }
+/* 設計で考えたこと：見出しの左に喉の色の線 */
+.decisions { display: grid; gap: 20px; }
+.decisions section { padding-left: 18px; border-left: 3px solid var(--throat); }
+.decisions h3 { margin: 0 0 4px; font-size: 18px; font-weight: 900; }
+.decisions p { color: var(--muted); font-size: 16px; }
 
 /* ---------- journal ---------- */
 .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 28px); }
@@ -282,6 +287,24 @@ h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
 .site-footer__nav { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
 .site-footer__nav a { text-decoration: none; padding: 10px 12px; font: italic 700 16px/1 var(--display); }
 .site-footer__nav a:hover { color: var(--throat); }
+/* フッターの「いまの空」。押すと色が変わるしくみの説明が開く */
+.sky-note { max-width: var(--max); margin: 32px auto 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.sky-note summary { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 16px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; transition: border-color 0.25s; }
+.sky-note summary::-webkit-details-marker { display: none; }
+.sky-note summary:hover, .sky-note[open] summary { border-color: var(--throat); }
+.sky-note summary:focus-visible { outline: 2px solid var(--throat); outline-offset: 3px; }
+.sky-note__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--throat); box-shadow: 0 0 0 4px color-mix(in srgb, var(--throat) 30%, transparent); }
+.sky-note__more { font-weight: 400; color: var(--pale); }
+.sky-note__more::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform 0.25s var(--ease); }
+.sky-note[open] .sky-note__more::after { transform: translateY(1px) rotate(-135deg); }
+.sky-note__body { max-width: 760px; margin-top: 18px; }
+.sky-note dl { margin: 0; display: grid; gap: 14px; }
+.sky-note dl div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 12px; }
+.sky-note dt { font-weight: 900; }
+.sky-note dd, .sky-note p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--pale); }
+.sky-note p { margin-top: 16px; }
+.sky-note a { color: #fff; text-decoration-color: var(--throat); text-underline-offset: 4px; }
+@media (max-width: 560px) { .sky-note dl div { grid-template-columns: 1fr; gap: 2px; } }
 .site-footer__copy { max-width: var(--max); margin: 32px auto 0; font-size: 13px; color: var(--pale); }
 
 /* ---------- page hero（下層ページ共通の見出し） ---------- */

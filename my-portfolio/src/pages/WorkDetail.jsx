@@ -64,6 +64,19 @@ export default function WorkDetail() {
                   <ul>{w.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
                 </>
               )}
+              {w.decisions?.length > 0 && (
+                <>
+                  <h2>設計で考えたこと</h2>
+                  <div className="decisions">
+                    {w.decisions.map(([title, body]) => (
+                      <section key={title}>
+                        <h3>{title}</h3>
+                        <p>{body}</p>
+                      </section>
+                    ))}
+                  </div>
+                </>
+              )}
               {!w.role && w.highlights.length === 0 && <p className="empty">詳しい紹介を準備中です。</p>}
             </div>
           </div>

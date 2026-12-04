@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import SwallowMark from './SwallowMark';
+import SkyNote from './SkyNote';
 
 export default function Footer() {
   return (
@@ -20,6 +21,7 @@ export default function Footer() {
           <a href="https://github.com/t-shigeri" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
       </div>
+      <SkyNote />
       <p className="site-footer__copy">© 2026 Enta Shigeri</p>
     </footer>
   );

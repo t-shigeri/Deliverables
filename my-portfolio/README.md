@@ -17,6 +17,7 @@ npm run build    # 本番用に書き出し（dist/）
 - スクリーンショットは `public/works/` に置いて、`image: '/works/my-app.webp'` のように指定します。
 - `image` を書かないと、`motif`（chart / map / swallow / drop / sprout）に合わせたイラストが出ます。
 - `status` は `live`（公開中）、`wip`（開発中）、`plan`（設計中）のどれかです。
+- `decisions` は任意です。`[['見出し', '本文'], ...]` と書くと、詳細ページに「設計で考えたこと」として出ます。
 
 ## Journal（ブログ・vlog・趣味）を書く
 
