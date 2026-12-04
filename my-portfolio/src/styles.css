@@ -237,6 +237,29 @@ h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
 .prose pre { overflow-x: auto; background: var(--deep); color: #fff; padding: 16px; border-radius: 12px; }
 .prose img { border-radius: 12px; }
 .prose a { text-decoration-color: var(--throat); text-underline-offset: 4px; }
+/* 記事の表。スマホで収まらないときは表だけ横にスクロール */
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 20px 0; font-size: 15px; line-height: 1.6; }
+.prose th, .prose td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; white-space: nowrap; }
+.prose thead th { background: var(--sky-2); font-weight: 900; }
+.prose td:first-child { font-weight: 900; }
+.prose td img { display: block; width: 168px; height: auto; border-radius: 4px; }
+/* 鍵盤のカード（ピアノの記事）。上が高い音 */
+.chord-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 20px 0; }
+.chord-card { margin: 0; padding: 14px 12px; display: grid; gap: 8px; justify-items: center; text-align: center; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.chord-card__name { font-size: 24px; font-weight: 900; line-height: 1; }
+.chord-card ol { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.5; }
+.prose .chord-card img { width: 100%; height: auto; border-radius: 4px; }
+.chord-card figcaption { display: grid; gap: 4px; justify-items: center; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.chord-card .is-common, .chord-legend__common { color: #2f6fd6; font-weight: 900; }
+:root[data-palette='night'] .chord-card .is-common, :root[data-palette='night'] .chord-legend__common { color: #8fb2ff; }
+.inv { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 13px; font-weight: 700; }
+.inv--0 { background: #222; color: #fff; }
+.inv--1 { background: #e3ecfb; color: #1d4fa8; }
+.inv--2 { background: #fbe3e1; color: #a8322a; }
+.chord-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.chord-legend span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 2px; vertical-align: -1px; }
+.chord-legend__common::before { background: #2f6fd6; }
+.chord-legend__move::before { background: #e0584c; }
 
 /* ---------- about ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: clamp(20px, 5vw, 72px); align-items: start; }
