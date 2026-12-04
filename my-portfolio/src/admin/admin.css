@@ -1,0 +1,68 @@
+/* 管理画面（/admin/）。スマホで片手で書けることを優先。色はサイトと同じ :root の値を使う */
+.adm { max-width: 760px; margin: 0 auto; padding: 16px 16px calc(150px + env(safe-area-inset-bottom)); }
+.adm h1 { margin: 0; font-size: 20px; font-weight: 900; }
+.adm-h2 { margin: 28px 0 10px; font-size: 16px; font-weight: 900; color: var(--muted); }
+.adm-muted { color: var(--muted); }
+
+.adm-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 4px 0 18px; }
+.adm-top__me { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+
+.adm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 12px; background: transparent; color: var(--ink); font: 700 15px/1.2 var(--body); text-decoration: none; cursor: pointer; }
+.adm-btn--solid { background: var(--ink); color: var(--paper); }
+.adm-btn--quiet { border-color: var(--line); }
+.adm-btn--sm { min-height: 40px; padding: 0 14px; font-size: 14px; }
+.adm-btn--wide { width: 100%; }
+.adm-btn:disabled { opacity: 0.5; }
+.adm-btn:focus-visible, .adm-list button:focus-visible, .adm-tabs button:focus-visible { outline: 2px solid var(--throat); outline-offset: 2px; }
+
+.adm-link { display: inline-block; margin: 0 0 14px; padding: 8px 0; border: 0; background: none; color: var(--ink); font: 700 15px/1 var(--body); cursor: pointer; text-decoration: none; }
+.adm-inline { margin-left: 8px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+.adm-login { display: grid; gap: 16px; padding-top: 18vh; }
+
+.adm-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.adm-list button { width: 100%; display: grid; gap: 4px; padding: 14px 16px; border: 0; border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.adm-list strong { font-size: 16px; }
+.adm-list span { font-size: 13px; color: var(--muted); }
+.adm-list em { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--sky-2); font-style: normal; font-weight: 700; }
+
+.adm-form { display: grid; gap: 18px; }
+.adm-field { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; font-size: 14px; font-weight: 700; }
+.adm-field legend { padding: 0; margin-bottom: 6px; }
+/* iPhoneで入力時に画面が拡大されないよう、文字は16px以上 */
+.adm-field input:not([type='radio']):not([type='file']), .adm-body { width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: 400 16px/1.6 var(--body); }
+.adm-field input:focus, .adm-body:focus { outline: none; border-color: var(--ink); }
+.adm-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+@media (min-width: 560px) { .adm-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); } }
+
+.adm-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.adm-seg legend { width: 100%; }
+.adm-seg label { flex: 1; }
+.adm-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.adm-seg span { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; font-weight: 700; cursor: pointer; }
+.adm-seg input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.adm-seg input:focus-visible + span { outline: 2px solid var(--throat); outline-offset: 2px; }
+
+.adm-slug { display: flex; align-items: center; gap: 6px; font-weight: 400; color: var(--muted); }
+.adm-slug > span { white-space: nowrap; font-size: 13px; }
+
+.adm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm-cover { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; }
+
+.adm-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--sky-2); }
+.adm-tabs button { flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font: 700 14px/1 var(--body); cursor: pointer; }
+.adm-tabs button[aria-selected='true'] { background: var(--surface); box-shadow: 0 1px 3px rgba(var(--ink-rgb), 0.15); }
+.adm-body { min-height: 55vh; resize: vertical; }
+.adm-preview { padding: 16px; border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-weight: 400; }
+.adm-preview h1 { margin-bottom: 12px; font-size: 24px; }
+
+.adm-msg { margin: 0; padding: 10px 14px; border-radius: 10px; font-size: 14px; background: var(--sky-2); }
+.adm-msg--error { background: var(--blush); color: var(--accent-text); font-weight: 700; }
+.adm-msg--busy { color: var(--muted); }
+
+/* 保存ボタンは画面の下にいつも出しておく */
+.adm-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+.adm-bar > * { width: 100%; max-width: 728px; margin: 0 auto; }
+.adm-bar__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.adm-check { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; }
+.adm-check input { width: 20px; height: 20px; accent-color: var(--ink); }

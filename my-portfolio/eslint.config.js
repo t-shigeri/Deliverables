@@ -30,4 +30,9 @@ export default [
       ],
     },
   },
+  // テストは Node で動かす
+  {
+    files: ['tests/**/*.js'],
+    languageOptions: { globals: { ...globals.node } },
+  },
 ]
