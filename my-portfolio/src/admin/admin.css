@@ -44,7 +44,9 @@
 .adm-seg input:focus-visible + span { outline: 2px solid var(--throat); outline-offset: 2px; }
 
 .adm-slug { display: flex; align-items: center; gap: 6px; font-weight: 400; color: var(--muted); }
-.adm-slug > span { white-space: nowrap; font-size: 13px; }
+/* 前の「/journal/日付-」は縮めず、入力欄のほうを縮める */
+.adm-slug > span { flex-shrink: 0; white-space: nowrap; font-size: 13px; }
+.adm-slug input { flex: 1; min-width: 0; }
 
 .adm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .adm-cover { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; }
